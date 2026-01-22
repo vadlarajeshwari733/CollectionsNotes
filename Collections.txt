@@ -1,0 +1,457 @@
+COLLECTION FRAMEWORK
+****************************
+1)What is framework?
+--In Java Framework is a pre-defined classes and Interfaces and set of tool and libraries together which help developer to build an application faster
+instead of we develop from scratch this frame work provides structure its like skeleton for our application ready-made structure for our application
+for example if we want to sort element then we need to write logic(boilerplate code) but using Collections.sort() 
+it can sort elements easily it's a Static method from java.util.Collections class so we must need to call sort method by its class name
+and the note point is Collection.sort method we can write only predefined classes not for user defined classes directly then we must need to implement Comparable or Comparator functional Interfaces
+
+2)Why Do We Need Frameworks?
+--without frameworks we need to write boilerplate code the development is very slow and also their might be chances of more bugs and there is no standard structure 
+if we use framework we can develop applications very fast and we write less code avoiding boilerplate code so that we can maintain easily and also understandable 
+better security also industry standards Makes code lengthy Hard to read makes code lengthy
+
+3)What is Boilerplate code?
+--Boilerplate code means repetitive code that must be written in many places 
+It is necessary code, but boring and repeated, and rarely changes.
+Frameworks reduce boilerplate by:
+Dependency Injection
+Annotations 
+Auto-configuration
+for example getters and setters annotations if we wont write annotations we must need  to write methods in pojo class
+
+Collection Framework it is a chapter to maintain all collection related functionalities it is a concept to work without
+Collections is a class from java.util package
+Collection is an interface in java.util package 
+
+4)what is Collection ?
+--first of all collection is an interface from java.util package and it is a parent or root interface of all collections except Map and collection root interface is Iterable java.lang package and Collection is used to store collection of objects in a single entity
+For structuring the data in a proper way means if we want a ascending and descending order or key value pairs sorting if we want to transfer data from one place to another place Instead of handling many variables, Java Collections allow you to manage data efficiently and dynamically.
+Collection represents group of objects such as list of numbers ,names employees 
+Collections can store Homogeneous and heterogeneous data
+Algorithms for searching, sorting, inserting, deleting in collection we have interfaces like Collection ,List Set....
+some collections allow duplicate elements and some do not allow some are ordered some unordered 
+Collection implemented classes ArrayList, LinkedList, Vector ,Stack, CopyOnwriteArrayList
+collection is not working based on the indexes
+follows insertion allows duplicate ,allows null
+
+5)Difference between Arrays vs Collections?
+--in an array we can store only Homogeneous data but in collections we can store both homogeneous and heterogeneous data means in arrays if we specify datatype we must need to store the same data for example char[] c = new char[10] we must need to store characters only but in collections if we do not specify generic we can store any kind of data we can store int char float Boolean  
+arrays can store Primitive data types and object data types but collection can store only object data types and we can use wrapper object data types
+and arrays are fixed in size we can not change at runtime means if we declare size as 10 we can not add 11 element it will throw arrayIndexOutOfBounds Exception but Collections are growable in nature it allows dynamic memory allocation by using collection we can say Java is 100% object oriented. 
+memory point of view arrays are not recommended because it is fixed in size performance wise we can not use Collections because we use object data type it will take more time to load comparatively array we can use arrays we have less data . But in array we do not have more predefined methods but Collection is working based on pre defined classes and methods like add() remove() addAll().. in arrays if we want to iterate items will use for loop or for-each in collection we use Iterator ListIterator 
+Collection is a raw type we must need to specify generic type Collection<e> (element) should be parameterized 
+
+* What is Generic type ?
+-- the type of data when ever we are working with collections we must need to specify generics within the angular brackets means we need to provide specific data type if we do not specify it wont throw any error just warns us if we want to add name then generic should be String 
+Providing a specific data type to the collection is the concept of generics
+even though Collection is heterogeneous if we specify the generic type we can not add different type of data if we use Object as generic type we can add integer ,String float to collection because Object is the parent class of all the classes 
+
+6) what is the var in java?
+--var in Java is used for local variable type inference, allowing the compiler to determine the variable’s type automatically at compile time.
+feature introduced in Java 10.we don’t need to explicitly mention the data type. The compiler decides the type at compile time. Only for Local Variables
+Not allowed for: Instance variables Static variables Method parameters Return types Must Be Initialized. Not allowed without initialization: Cannot Assign null Alone Type Is Fixed After Inference
+
+* What is the root interface of collection ?
+the root interface of collection is Iterable it is from java.lang package 
+* JDK did not provide direct implementation of Collection interface it provided implementation of more specific sub interface like Set and List  extends Collection
+* For Interfaces we can not create an object Collection is an interface 
+*Can you tell me which class implemented Collection interface methods?
+--there is no class provided by the JDK where as some interface like List and Set implementing those classes loading the collection methods by using child object child reference we can class parent functionalities.
+
+List--
+List is a sub interface of Collection interface List implemented classes are  ArrayList, LinkedList , Vector ,Stack,CopyOnWriteArrayList
+
+7)Why Collection is extended by List, and List is implemented by ArrayList?
+  Why doesn’t Collection have a direct implementing class?
+-- Because collection is incomplete contract its like a generic type and it can not represent any real data structure itself
+Collection represents only the IDEA of “a group of objects”.
+It does NOT decide:
+ordered or unordered?
+duplicates allowed or not?
+index-based or not?
+FIFO / LIFO or not?
+So no single concrete class can correctly implement it.
+So Java designers said:
+“Don’t implement it directly. First specialize it.”
+Collection did not decide anything like objects are ordered or unordered duplicates allowed or not like
+
+* Why List extends Collection?
+List adds decisions:
+ Ordered
+Duplicates allowed
+Index-based access
+
+* Why ArrayList implements List?
+Because:
+ArrayList is ordered
+Allows duplicates
+Supports index access
+So it fully satisfies List’s rules.
+* Collection has no direct implementing class because it is too generic and does not define enough behavior to be implemented meaningfully. Java first specializes it using sub-interfaces like List and Set, and only then provides concrete classes like ArrayList.
+One sentence to remember forever 
+Only fully-defined behavior gets a class; partially-defined behavior stays an interface.
+
+8)Why Map is not part of Collection?
+--Map does not store single object it stores Key Value pairs
+A Map does not represent a group of elements —
+it represents a relationship between keys and values.
+So Java designers kept Map separate.
+
+9)Why interfaces extend interfaces, but classes implement interfaces?
+--Interface = rules only (no implementation)
+So an interface can inherit rules from another interface.
+Class = real implementation
+A class must provide method bodies, so it implements an interface.
+Rules extend rules, objects implement rules
+
+10)Why Set also has NO direct implementation?
+--Same reason as Collection!
+Set only adds one rule:
+No duplicates
+But it does NOT define:
+Order
+Sorting
+Hash-based or tree-based
+HashSet-no order
+LinkedHashSet-insertion order
+TreeSet-Sorted order
+Set is part of the Java Collections Framework
+It defines rules/behavior, not implementation
+Main rule: No duplicate elements
+HasSet-no order
+LinkedHashSet - insertion order
+TreeSet - sorting order
+Set focuses on WHAT, not HOW
+Set → what rules must be followed (no duplicates)
+HashSet, TreeSet → how those rules are implemented
+
+*What is Concrete class in java?
+--A concrete class means a fully implemented class
+it has complete method implementation and it must be instantiated
+A concrete class is a class that provides implementations for all its methods and can be used to create objects.
+Not declared with abstract
+Implements all abstract methods (if any)
+Can have:
+instance variables
+constructors
+concrete methods
+ Objects can be created
+ex:-ArrayList,LinkedList...
+
+add() it expects the element and returns Boolean value if element is added returns true if not added false
+addAll() expects another collection returns Boolean value
+clear() not expects anything and not returns any thing just clears the collection
+contains() expects object returns Boolean
+containsAll() expects collection returns Boolean returns true if this collection contains all of the elements in the specified collection 
+hashCode() returns the hash code  value for this collection int returning  unique hash code for every collection 
+isEmpty() returns Boolean
+retainAll() return Boolean retain common values in the both collections
+iterator() returns an iterator over the elements returns Iterator interface Iterator is a cursor it consists of hasNext() next() and remove() methods
+hasNext() returns true if the iterator has more elements boolean
+next()  returns next element in the iterator 
+remove() returns nothing and it does not expects anything 
+size() returning size of a collection
+for best performance will go for iterator 
+
+11)Iterator in java collection?
+it is a iterator from java.util package and it is a universal cursor works with all collections type like list set que except Map
+--an iterator in  java is used to traverse elements of a collection one by one 
+it is an interface used to read elements sequentially Introduced in Java 1.2
+Supports safe removal of elements during iteration
+in Iterator we have 3 methods 
+hasNext() returns true if the iterator has more elements boolean
+next()  returns next element in the iterator 
+remove() returns nothing and it does not expects anything
+ Iterator is fail-fast
+ not thread safe
+ One-directional traversal
+ Universal cursor
+ Supports safe deletion
+ Not index-based
+Iterator is a universal cursor used to traverse elements of a Java Collection sequentially and safely remove elements during iteration.
+
+Why Iterator is needed?
+Before Iterator → only Enumeration (limited)
+Iterator is:
+Universal (works for all collections)
+Supports remove()
+Prevents ConcurrentModificationException when used properly
+iterate() is not from Iterator interface in Iterator we have only 3 methods hasNext() next() remove() iterator() is returning iterator interface 
+
+*Iterator vs For-Each Loop?
+in for each ConcurrentModificationException ,does not remove element safely it is read only Removing inside for-each causes ConcurrentModificationException.
+
+Iterator vs ListIterator
+Feature	             Iterator     ListIterator
+Forward traversal	✅	  ✅
+Backward traversal	❌	  ✅
+Add / Update         	❌	  ✅
+Works with	All Collections	  Only List
+
+*Why Map has no Iterator?
+Map is not a Collection if we want to iterate elements then we can use entry()
+
+*Fail-Fast vs Fail-Safe in Java?
+Fail-Fast iterators immediately throw an exception if the collection is modified while iterating, except through the iterator’s own remove() method.
+They fail immediately to avoid unpredictable behavior.
+Throws ConcurrentModificationException
+Works on original collection
+Not thread-safe
+Faster (no copy created)
+Examples of Fail-Fast Collections
+ArrayList
+HashSet
+HashMap
+Iterator
+ListIterator
+
+Fail-Safe
+Fail-Safe iterators do NOT throw an exception if the collection is modified during iteration.
+They iterate over a copy (snapshot) of the collection.
+thread safe 
+no exception
+slow and memory consuming 
+works copy of collection
+Examples of Fail-Safe Collections
+CopyOnWriteArrayList
+CopyOnWriteArraySet
+ConcurrentHashMap
+Fail-Fast:
+Iterator throws ConcurrentModificationException if collection is modified during iteration.
+Fail-Safe:
+Iterator works on a copy of the collection, so modification does not affect iteration.
+
+* toArray() is returning array of objects. it can convert collection to array 
+ then how can we convert array to collection by using Arrays.asList() it returns List 
+
+*List in Collection?
+--List is a interface in java from java.util package 
+List implemented class are ArrayList, LinkedList, Stack, Vector ,CopyOnWriteArrayList
+List allows duplicate values
+List allows null values any no of times
+List follows insertion order
+List will allow homogenous and heterogeneous data
+allows index based 
+it is fail fast 
+not thread safe 
+
+Why List extends Collection?
+--Collection defines common behaviors (add, remove, size, iterator)
+List adds list-specific features like:
+get(int index)
+set(int index, E element)
+add(int index, E element)
+indexOf(), lastIndexOf()
+This follows IS-A relationship
+List IS-A Collection
+ArrayList- fast access/dynamic asccsess
+LinkedList -insert/delete
+Vector-Thread safe
+Stack-LIFO
+               List        Collection
+Order           y          no guarantee
+
+duplicates      y            depends
+
+index access    y              no
+
+* why no direct implementation for collection?
+--Collection is generic type different data structure needs a different behaviour 
+List-ordered
+Set -unique no duplicates
+Queue- FIFO
+So Java provides specialized interfaces, not one generic class
+
+* Difference between ArrayList vs LinkedList
+--ArrayList is best for search/access,  ArrayList initial capacity is 10 if the collection is full it increases capacity old capacity+old capacity/2 construct an list with initial capacity   10  old copy removed new copy created resizable array new object is created with new capacity
+LinkedList is best for insert/delete.
+Both ArrayList and LinkedList implement the List interface, but their internal structure and performance are different.
+ArrayList supports random access. both are not thread safe. iteration is fast inn ArrayList
+whenever we add elements while iterating to arrayList it will throw concurrentModificationExcpetion CopyOnWriteArrayList We can use
+
+*get() is not available in Collection so we can not iterator over for loop in LIst its is available so we can iterate elements over For loop get() returns element expects element
+ collection don't have get() set()
+
+remove() method will remove object of collection any type but in List for integer we can not remove an element because List is index based so compiler confuses given number is object or index then it will throw IndexOutOfBoundsException 
+
+*Difference between ListIterator and Iterator?
+-- java.util List iterator is a cursor Interface iterate over list elements in both direction
+Normal Iterator:
+Forward only
+Cannot modify elements
+ListIterator:
+Forward & backward traversal
+Can add, remove, update elements
+Index-based navigation
+hasNext()
+next()
+hasPrevious()
+previous()
+
+     -         Iterator       ListIteraor
+direction     forward         backward and forward
+indexbased    no              yes
+update      no            yes
+addelement      no              yes
+work          all            only for list
+ListIterator is fail-fast
+Structural modification outside iterator → ConcurrentModificationException
+ListIterator allows bi-directional traversal and modification of List elements.
+total Collection concept working based on the upcasting abstraction creating object for child class storing it into an interface
+
+*Every collection class implements serializable and cloneable interfaces 
+*subList(starting index,ending index)  returning List starting index is inclusive ending index is exclusive 
+
+*ArrayList is a resizable array implementation of List interface from java.util package permits all elements including null some methods manipulate the size of the array default capacity 10  retrieving and accessing ArrayList implements RandomAccess(it is a marker interface which can help to retrieve the data) interface due to this reason it is speed for accessing  methods are non-synchronized ArrayList is extends AbstractList and AbstractList class implements List interface
+
+*What is Map n java ?
+-- Map is an interface in java from java.util package whenever we want to store key value pairs then we can use Map here Key should be unique and value can be duplicate
+-insertion order not follows it follows hash code for adding the elements 
+-only one null key allowed and it can allow any number of null values if we add more null keys it will not throw any error old key replaces with new key 
+duplicate keys not allowed but values allowed in hashMap
+it is not index based
+it allows homogeneous and heterogeneous data 
+by default it allows object data
+Map implemented classes are HashTable, HashMap, LinkedHashMap, ItentityHashMap, ConcurrentHashMap, TreeMap
+
+HashMap      -->   fast  ,no insertion order ,not synchronized, it will internally checking equals() to sorting the keys, IdenttyHashMap working based on '==' dominating instance capacity 16
+LinkedHashMap  --> Maintains insertion
+TreeMap        -->  Sorted order by Keys
+HashTable       -->   Thread safe, legacy class will not allows null keys and values synchronized ,slow
+put(key, value)
+get(key)
+remove(key)
+containsKey(key)
+containsValue(value)
+keySet()
+values()
+entrySet()
+Real-Time Examples
+Roll number → Student name
+Username → Password
+Product ID → Product details
+Account number → Balance
+*Entry is a inner interface of Map java.util.Map.Entry
+-CopyOnWriteArrayList is Fail safe
+-for loop with ArrayList is fail fast
+for loop is not from iterator family it is our generic  logic
+
+*List
+In Java, List is an interface that represents an ordered collection of elements.
+ It allows duplicate values
+It maintains insertion order
+It supports index-based access
+allow null values
+--Vector child class is Stack
+-Set is child of COllection
+Set implemented classes HashSet,LinkedHashSet,
+
+SortedSet ,NavigableSet are child iNterfaces of  TreeSet
+*Difference between HashSet and HashMap 
+Both HashSet and HashMap use hashing, but their purpose is different.
+HashSet Internally uses HashMap internally working based on bucket system
+-both are working based on hashcode 
+*hash collision in map old value is replacing with new value if we have duplicate keys 
+-Set Family does not allow duplicate values  
+-SorrtedSet implemented class is TreeSet
+
+*Comparable in java?
+--Comparable is an functional interface from java.util package  , functional interface means in interface it has one abstract method and any number of normal methods 
+comparable gives us a natural sorting order of objects Without Comparable, Java doesn’t know how to compare objects.
+Why Comparable is used?
+compares this object with specified object for order
+returns negative int this obj < specified obj
+returns positive int this obj > specified obj
+whenever we have user defined objects type want to sort based on the elements from an object 
+Comparable is helpful for pre defined objs majorely 
+copmarator ishelpful for user defined objs majorely 
+compareTo() is called by JVM
+*in comparable we have equals method how it would be functional interface
+-but it is from object class overrided method
+To sort custom objects
+Used by:
+Collections.sort()
+Arrays.sort()
+TreeSet
+TreeMap
+in comparable compareTo() desides the ordering 
+if both orjects are eual it returns 0
+< current obj comes before
+> current obj comes after
+Class must implement Comparable
+Only one sorting logic per class
+Changes the natural order
+compareTo() should be consistent with equals()
+-Comparable vs Comparator
+Comparable	Comparator
+Defines natural order	Defines custom order
+Inside the class	Outside the class
+compareTo()	compare()
+Only one sorting	Multiple sorting logics
+Comparable is an interface used to define the natural ordering of objects using the compareTo() method.
+
+*Comparator in java?
+--Comparator is a functional interface from java.util package it sorts custom object custom logic it compares to objects It useses compare() method
+Comparator is an interface used to define custom sorting logic for objects outside the class.
+How it works
+The compare() method decides order:
+Return value	Meaning
+0	both objects equal
+< 0	o1 comes before o2
+> 0	o1 comes after o2
+Comparator vs Comparable (Interview ⭐)
+Comparable	Comparator
+Inside the class	Outside the class
+compareTo()	compare()
+One sorting order	Multiple sorting orders
+Modifies class	No class modification
+Supports multiple sorting strategies
+✔ Used in Collections.sort(list, comparator)
+✔ Used in TreeSet, TreeMap
+✔ Can override natural ordering
+Comparator is used to define custom sorting logic outside the class using the compare() method.
+compares two objects for order 
+1st obj < 2nd obj = -1
+1st obj > 2nd obj = 1
+1st obj = 2nd obj = 0
+Comparable effects the original class actual class is modified 
+comparator does not effects the original class
+
+*Anonious inner class?
+{
+};
+within the methods
+this block we can consider as a anonymous inner class not instance block instance blocks we have out side of the class but anonymous inner classes we create inside the method 
+block which we write inside the method calls as a anonymous inner class it can implements interface when ever we implement an interface we must need to implement abstract methods 
+for temporary requirement we create this 
+Characteristics
+No class name
+Used only once
+Cannot have constructors
+Can extend one class or implement one interface
+Can access final / effectively final local variables
+-An anonymous inner class is a class with no name that is used to override methods of a class or implement an interface for instant use.
+An anonymous inner class is a class with no name that is used to override methods of a class or implement an interface for instant use.
+
+-NavigableSet is a child interface of SortedSet
+*Whenever we are working with navigation related like flights ships then we can use
+LinkedList implementing List And Queue
+
+*in Queqe what are the exceptions are thrown?
+add() -offer()
+remove() -poll()
+element() -peek()
+add() method will throw IlligalStateException if the memory is full can not add another element 
+
+*Difference between Queue and Deque?
+-Queue follows FIFO deque does not follows FIFO
+-We can not add null values to the PriorityQueue
+
+ 
+
+
+
+
+
